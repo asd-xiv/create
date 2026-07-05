@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@asd14/templates",
+  "version": "0.1.0",
+  "description": "Scaffold packages from composable templates.",
+  "license": "MIT",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asd-xiv/templates.git"
+  },
+  "author": {
+    "name": "Andrei Dumitrescu",
+    "url": "https://github.com/andreidmt"
+  },
+  "files": [
+    "surfaces",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "nx": {
+    "projectType": "library",
+    "tags": [
+      "type:library",
+      "target:node"
+    ]
+  },
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "format": "prettier --write README.md package.json",
+    "lint": "prettier --check README.md package.json"
+  },
+  "devDependencies": {
+    "@asd14/prettier-config": "^1.4.0",
+    "prettier": "^3.9.4"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

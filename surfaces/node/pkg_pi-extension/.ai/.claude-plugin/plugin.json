@@ -1,0 +1,14 @@
+{
+  "name": "@sh41/{{package-name}}",
+  "version": "0.1.0",
+  "description": "{{package-description}}",
+  "license": "MIT",
+  "repository": "https://github.com/sh41/{{package-name}}",
+  "author": {
+    "name": "Andrei Dumitrescu",
+    "url": "https://github.com/andreidmt"
+  },
+  "keywords": [],
+  "skills": "./skills",
+  "agents": "./agents"
+}

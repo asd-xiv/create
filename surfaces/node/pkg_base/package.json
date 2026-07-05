@@ -1,0 +1,90 @@
+{
+  "name": "@asd14/{{package-name}}",
+  "version": "0.1.0",
+  "description": "{{package-description}}",
+  "license": "MIT",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asd-xiv/{{package-name}}.git"
+  },
+  "author": {
+    "name": "Andrei Dumitrescu",
+    "url": "https://github.com/andreidmt"
+  },
+  "files": [
+    "/dist"
+  ],
+  "nx": {
+    "projectType": "library",
+    "tags": [
+      "type:library",
+      "target:node"
+    ]
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "----UTILS": "",
+    "prepare": "git config --local core.hooksPath .githook",
+    "format": "eslint --fix .",
+    "clear:dist": "mkdir -p dist && find dist -type f '(' -name '*.js' -o -name '*.js.map' ')' -delete",
+    "clear:ts-cache": "rm -f node_modules/.tmp/*.tsbuildinfo",
+    "clear:types": "npm run clear:ts-cache && mkdir -p dist && find dist -type f '(' -name '*.d.ts' -o -name '*.d.ts.map' ')' -delete",
+    "----BUNDLE": "",
+    "prebuild:code": "npm run clear:dist",
+    "build:code": "swc src -d dist --strip-leading-paths",
+    "prebuild:types": "npm run clear:types",
+    "build:types": "tsc --declaration --emitDeclarationOnly --project ./.tsconfig/code.json",
+    "build": "npm run build:code && npm run build:types",
+    "----CODE-QA": "",
+    "lint": "eslint --quiet .",
+    "typecheck:code": "tsc --noEmit --project ./.tsconfig/code.json",
+    "typecheck:tests": "tsc --noEmit --project ./.tsconfig/tests.json",
+    "typecheck:other": "tsc --noEmit --project ./.tsconfig/other.json",
+    "typecheck": "npm run typecheck:code && npm run typecheck:tests && npm run typecheck:other",
+    "----TEST": "",
+    "test:code": "TSX_TSCONFIG_PATH=.tsconfig/tests.json node --import tsx --test 'src/**/*.test.ts'",
+    "test:types": "tstyche",
+    "test": "npm run test:code && npm run test:types",
+    "unit-test": "npm run test:code",
+    "type-test": "npm run test:types",
+    "coverage": "c8 --100 --exclude='src/**/*.test.ts' npm run test:code",
+    "----PUBLISH": "",
+    "release": "semantic-release"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@asd14/eslint-config": "^15.2.0",
+    "@asd14/eslint-plugin": "^3.2.0",
+    "@asd14/prettier-config": "^1.2.0",
+    "@asd14/ts-config": "^1.3.0",
+    "@commitlint/cli": "^20.4.3",
+    "@commitlint/config-conventional": "^20.4.3",
+    "@semantic-release/git": "^10.0.1",
+    "@swc/cli": "^0.8.0",
+    "@swc/core": "^1.15.18",
+    "c8": "^11.0.0",
+    "conventional-changelog-conventionalcommits": "^9.3.0",
+    "eslint": "^9.39.2",
+    "prettier": "^3.8.1",
+    "semantic-release": "^25.0.3",
+    "tstyche": "^6.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {},
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
