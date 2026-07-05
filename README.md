@@ -2,7 +2,8 @@
 
 > Scaffold packages from composable templates.
 
-> [!NOTE] This README doubles as `AGENTS.md`.
+> [!NOTE]  
+> This README doubles as `AGENTS.md`.
 
 ## Table of contents
 
@@ -28,21 +29,22 @@ Templates live under `node_modules/@asd14/templates/surfaces/`.
 
 ## Vocabulary
 
-| Term             | Meaning                                                               |
-| ---------------- | --------------------------------------------------------------------- |
-| Surface          | First folder under `surfaces/`, such as `node`, `react`, or `github`. |
+| Term             | Meaning                                                                 |
+| ---------------- | ----------------------------------------------------------------------- |
+| Surface          | First folder under `surfaces/`, such as `node`, `react`, or `github`.   |
 | Package          | Output built from one package template and zero or more unit templates. |
-| Package template | `pkg_*`: package skeleton.                                            |
-| Unit template    | `unit_*`: additive template for one concern.                          |
-| Base template    | `*_base`: template applied before variants.                           |
-| Composition      | Ordered overlay of templates for one package.                         |
+| Package template | `pkg_*`: package skeleton.                                              |
+| Unit template    | `unit_*`: additive template for one concern.                            |
+| Base template    | `*_base`: template applied before variants.                             |
+| Composition      | Ordered overlay of templates for one package.                           |
 
 ## Compose
 
 Choose and apply templates in order:
 
-> [!NOTE] Agents: ask for these values before choosing paths. Do not infer them
-> from folder names.
+> [!NOTE]  
+> AI Agents: ask for these values before choosing paths. Do not infer them from
+> folder names.
 
 ```text
 surfaces/<surface>/pkg_base
@@ -99,7 +101,8 @@ surfaces/node/pkg_base
 | `{{package-name}}`        | Package name without scope.   |
 | `{{package-description}}` | One-line package description. |
 
-> [!NOTE] Agents: ask for each value before copying templates.
+> [!NOTE]  
+> AI Agents: ask for each value before copying templates.
 
 ## Develop
 
