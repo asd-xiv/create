@@ -71,8 +71,6 @@ surfaces/node/pkg_base
 | 3    | `surfaces/<surface>/unit_base/`      | Add when the surface has one. |
 | 4    | `surfaces/<surface>/unit_<pattern>/` | Add zero or more units.       |
 
-> [!NOTE] Agents: add a unit only after the user names what it adds.
-
 ## Registry
 
 | Path                                        | Role                         |
