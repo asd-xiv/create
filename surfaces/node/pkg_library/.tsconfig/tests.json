@@ -4,5 +4,8 @@
   "compilerOptions": {
     "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.tests.tsbuildinfo"
   },
+  // A new package has no tests yet. With files set, tsc accepts an include
+  // that matches nothing
+  "files": [],
   "include": ["../src/**/*.test.ts"]
 }

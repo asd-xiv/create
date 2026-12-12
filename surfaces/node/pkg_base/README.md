@@ -1,3 +1,3 @@
-# @asd14/{{package-name}}
+# {{package-name}}
 
 > {{package-description}}
