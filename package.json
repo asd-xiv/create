@@ -38,8 +38,8 @@
     "lint": "prettier --check README.md package.json"
   },
   "devDependencies": {
-    "@asd14/prettier-config": "^1.4.0",
-    "prettier": "^3.9.4"
+    "@asd14/prettier-config": "^1.7.0",
+    "prettier": "^3.10.2"
   },
   "engines": {
     "node": ">=22.0.0"

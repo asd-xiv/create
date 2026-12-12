@@ -29,14 +29,13 @@ Templates live under `node_modules/@asd14/templates/surfaces/`.
 
 ## Vocabulary
 
-| Term             | Meaning                                                                 |
-| ---------------- | ----------------------------------------------------------------------- |
-| Surface          | First folder under `surfaces/`, such as `node`, `react`, or `github`.   |
-| Package          | Output built from one package template and zero or more unit templates. |
-| Package template | `pkg_*`: package skeleton.                                              |
-| Unit template    | `unit_*`: additive template for one concern.                            |
-| Base template    | `*_base`: template applied before variants.                             |
-| Composition      | Ordered overlay of templates for one package.                           |
+| Term             | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| Surface          | First folder under `surfaces/`, such as `node`, `react`, or `github`. |
+| Package template | `pkg_*`: package skeleton.                                            |
+| Unit template    | `unit_*`: additive template for one concern.                          |
+| Base template    | `*_base`: template applied before variants.                           |
+| Composition      | Ordered overlay of templates for one package.                         |
 
 ## Compose
 
