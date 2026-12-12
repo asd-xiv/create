@@ -1,0 +1,71 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  detect-secrets:
+    name: Detect Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect secrets
+        uses: asd-xiv/github-actions/detect-secrets@v1
+
+  code-qa:
+    name: Code QA
+    needs: [detect-secrets]
+    uses: ./.github/workflows/_code-qa.yml
+
+  release:
+    name: Release
+    needs: [code-qa]
+    runs-on: ubuntu-latest
+    # GitHub gives the job the environment's key only on main
+    environment: release
+    permissions:
+      contents: read
+      # npm checks the job's OIDC token, so the job needs no npm token
+      id-token: write
+    # Let a running release finish, a newer one waits for it
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # Keep the token off the disk, where an install script could read it.
+          # semantic-release pushes with its github-token
+          persist-credentials: false
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      # The ruleset of main blocks a push with github.token, and lets the app
+      # push the release commit. Create its token after the install, so no
+      # install script can access it
+      - name: Create the release token
+        id: release-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
+      - name: Release
+        uses: asd-xiv/github-actions/semantic-release@v1
+        with:
+          github-token: ${{ steps.release-token.outputs.token }}
