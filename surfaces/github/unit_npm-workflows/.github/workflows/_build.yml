@@ -1,0 +1,30 @@
+name: Build
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: dist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      - name: Build
+        run: npm run build
+
+      # Every later job of the run downloads this build, so npm publishes the
+      # files the checks ran on
+      - name: Upload dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
