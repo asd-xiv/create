@@ -8,7 +8,6 @@ permissions:
 
 jobs:
   detect-secrets:
-    name: Detect Secrets
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -20,7 +19,6 @@ jobs:
         uses: asd-xiv/github-actions/detect-secrets@v1
 
   lint-title:
-    name: Conventional Commit
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,10 +33,20 @@ jobs:
         run: echo "$PR_TITLE" | npx commitlint
 
   build:
-    name: Build
     uses: ./.github/workflows/_build.yml
 
+  audit-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      - name: Audit dependencies
+        uses: asd-xiv/github-actions/audit-dependencies@v1
+
   code-qa:
-    name: Code QA
-    needs: [detect-secrets]
+    needs: [detect-secrets, audit-dependencies]
     uses: ./.github/workflows/_code-qa.yml
