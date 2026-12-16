@@ -9,6 +9,11 @@
     "parser": {
       "syntax": "typescript"
     },
+    "experimental": {
+      // Keep `with { type: "json" }` on a JSON import: Node does not load a
+      // JSON module without it
+      "keepImportAssertions": true
+    },
     "transform": {
       // Keep each import that lacks `type`, as Node's type stripping does, so
       // dist/ loads the same modules as src/
