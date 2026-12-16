@@ -1,25 +1,18 @@
 {
   "$schema": "https://swc.rs/schema.json",
-  "minify": false,
-  "sourceMaps": false,
-  "module": {
-    "type": "es6",
-    "resolveFully": true
-  },
   "exclude": [".*\\.test\\.ts$", ".*\\.tst\\.ts$"],
   "jsc": {
-    "target": "es2022",
-    "externalHelpers": false,
-    "baseUrl": ".",
-    "experimental": {
-      "keepImportAssertions": true
-    },
+    "rewriteRelativeImportExtensions": true,
+    // The newest target swc 1.16 knows. The package runs only on Node 26, so
+    // swc should not rewrite any syntax
+    "target": "es2024",
     "parser": {
-      "syntax": "typescript",
-      "dynamicImport": true
+      "syntax": "typescript"
     },
-    "paths": {
-      "@u/*": ["./src/utils/*"]
+    "transform": {
+      // Keep each import that lacks `type`, as Node's type stripping does, so
+      // dist/ loads the same modules as src/
+      "verbatimModuleSyntax": true
     }
   }
 }

@@ -28,11 +28,17 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "default": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "{{package-name}}/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
+  },
+  "imports": {
+    "#self/*.ts": {
+      "{{package-name}}/source": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
   },
   "scripts": {
     "----UTILS": "",
@@ -54,7 +60,7 @@
     "typecheck:other": "tsc --noEmit --project ./.tsconfig/other.json",
     "typecheck": "npm run typecheck:code && npm run typecheck:tests && npm run typecheck:other",
     "----TEST": "",
-    "test:code": "TSX_TSCONFIG_PATH=.tsconfig/tests.json node --import tsx --test 'src/**/*.test.ts'",
+    "test:code": "node --conditions={{package-name}}/source --test 'src/**/*.test.ts'",
     "test:types": "tstyche",
     "test": "npm run test:code && npm run test:types",
     "unit-test": "npm run test:code",
@@ -65,11 +71,11 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@asd14/eslint-config": "^18.0.0",
+    "@asd14/eslint-config": "^19.0.0",
     "@asd14/eslint-plugin": "^4.0.0",
     "@asd14/prettier-config": "^1.8.0",
     "@asd14/release-config": "^1.0.0",
-    "@asd14/ts-config": "^3.0.0",
+    "@asd14/ts-config": "^4.0.0",
     "@commitlint/cli": "^21.3.0",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.30",
@@ -79,7 +85,6 @@
     "prettier": "^3.10.2",
     "semantic-release": "^26.0.2",
     "tstyche": "^7.2.5",
-    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {},
