@@ -3,9 +3,8 @@
   "exclude": [".*\\.test\\.ts$", ".*\\.tst\\.ts$"],
   "jsc": {
     "rewriteRelativeImportExtensions": true,
-    // The newest target swc 1.16 knows. The package runs only on Node 26, so
-    // swc should not rewrite any syntax
-    "target": "es2024",
+    // Lower no syntax: the package runs only on Node 26
+    "target": "esnext",
     "parser": {
       "syntax": "typescript"
     },
