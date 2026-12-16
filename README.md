@@ -26,7 +26,7 @@ npm create @asd14 -- \
   --name @asd14/foo --description "Do one thing" --repo asd-xiv/foo \
   -p node/pkg_library -u github/unit_npm-workflows \
   foo
-# => Created 27 files in foo, from node/pkg_base, node/pkg_library, github/unit_npm-workflows
+# => Created 25 files in foo, from node/pkg_base, node/pkg_library, github/unit_npm-workflows
 ```
 
 - Pass the flags after `--`. npm reads each flag before it as its own
