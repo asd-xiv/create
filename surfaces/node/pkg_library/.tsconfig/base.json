@@ -4,10 +4,8 @@
   "compilerOptions": {
     "rootDir": "../",
     // Resolve the package's own name and its `#self/*` imports to src/, as the
-    // tests do with `node --conditions={{package-name}}/source`. A condition
-    // of the package's own: a bundler turns on `development` by default, eg.
-    // Vite and Vitest, and a shared name breaks a package cloned alone, since
-    // Node does not fall back to the next condition when a file is missing
+    // tests do with `node --conditions={{package-name}}/source`. The condition
+    // carries the package's name, because Node applies it to every package
     "customConditions": ["{{package-name}}/source"]
   },
   "exclude": ["../node_modules", "../dist", "../coverage"]
