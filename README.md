@@ -26,7 +26,7 @@ npm create @asd14 -- \
   --name @asd14/foo --description "Do one thing" --repo asd-xiv/foo \
   -p node/pkg_library -u github/unit_npm-workflows \
   foo
-# => Created 25 files in foo, from node/pkg_base, node/pkg_library, github/unit_npm-workflows
+# => Created 24 files in foo, from node/pkg_base, node/pkg_library, github/unit_npm-workflows
 ```
 
 - Pass the flags after `--`. npm reads each flag before it as its own
@@ -86,7 +86,7 @@ npm create @asd14 -- -p node/pkg_library -u github/unit_npm-workflows …
 | `node/pkg_base`                    | Git hooks, editor, commitlint and Prettier configs, license and README |
 | `node/pkg_blocks-api`              | Blocks API package                                                     |
 | `node/pkg_cli`                     | Node.js CLI package                                                    |
-| `node/pkg_library`                 | TypeScript library, built with swc                                     |
+| `node/pkg_library`                 | TypeScript library, built with tsc                                     |
 | `node/pkg_react`                   | React library                                                          |
 | `node/pkg_vblocks-app`             | VBlocks app                                                            |
 | `node/unit_blocks-route`           | Blocks route unit                                                      |

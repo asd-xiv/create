@@ -18,13 +18,6 @@
   "files": [
     "/dist"
   ],
-  "nx": {
-    "projectType": "library",
-    "tags": [
-      "type:library",
-      "target:node"
-    ]
-  },
   "type": "module",
   "exports": {
     ".": {
@@ -48,11 +41,8 @@
     "clean:ts-cache": "rm -f node_modules/.tmp/*.tsbuildinfo",
     "clean:types": "npm run clean:ts-cache && mkdir -p dist && find dist -type f '(' -name '*.d.ts' -o -name '*.d.ts.map' ')' -delete",
     "----BUNDLE": "",
-    "prebuild:code": "npm run clean:dist",
-    "build:code": "swc src -d dist --strip-leading-paths",
-    "prebuild:types": "npm run clean:types",
-    "build:types": "tsc --declaration --emitDeclarationOnly --project ./.tsconfig/code.json",
-    "build": "npm run build:code && npm run build:types",
+    "prebuild": "npm run clean:dist && npm run clean:types",
+    "build": "tsc --project ./.tsconfig/code.json",
     "----CODE-QA": "",
     "lint": "eslint --quiet .",
     "typecheck:code": "tsc --noEmit --project ./.tsconfig/code.json",
@@ -75,10 +65,8 @@
     "@asd14/eslint-plugin": "^4.0.0",
     "@asd14/prettier-config": "^1.8.0",
     "@asd14/release-config": "^1.0.0",
-    "@asd14/ts-config": "^4.0.0",
+    "@asd14/ts-config": "^4.1.0",
     "@commitlint/cli": "^21.3.0",
-    "@swc/cli": "^0.8.2",
-    "@swc/core": "^1.16.30",
     "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
     "prettier": "^3.10.2",
